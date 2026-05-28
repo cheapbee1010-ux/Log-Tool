@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Log Tool</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部工具栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Log Tool</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-primary" id="btnAddDir">＋ 添加目录</button>
+      <button class="btn" id="btnRefresh" title="刷新当前目录 (F5)">⟳ 刷新</button>
+    </div>
+    <div class="top-info" id="topInfo"></div>
+  </header>
+
+  <!-- 主体：左 + 右 -->
+  <main class="main">
+    <!-- 左侧：目录 + 文件列表 -->
+    <aside class="left glass">
+      <section class="panel">
+        <div class="panel-title">
+          <span>日志目录</span>
+          <span class="panel-sub" id="dirCount"></span>
+        </div>
+        <div class="dir-list" id="dirList"></div>
+      </section>
+
+      <section class="panel panel-flex">
+        <div class="panel-title">
+          <span>文件列表</span>
+          <span class="panel-sub" id="fileCount"></span>
+        </div>
+        <div class="file-list" id="fileList">
+          <div class="empty-tip">请选择左侧目录</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 右侧：日志内容 -->
+    <section class="right glass">
+      <div class="log-header">
+        <div class="log-title" id="logTitle">未选择文件</div>
+        <div class="log-meta" id="logMeta"></div>
+      </div>
+      <div class="log-body" id="logBody"></div>
+
+      <!-- 关键词搜索面板 -->
+      <div class="search-panel">
+        <div class="search-bar">
+          <input type="text" id="kwInput" class="search-input" placeholder="输入关键词后回车 / 点搜索" />
+          <label class="case-toggle" title="区分大小写">
+            <input type="checkbox" id="caseSens" />
+            <span>Aa</span>
+          </label>
+          <button class="btn btn-primary" id="btnSearch">搜索</button>
+          <button class="btn" id="btnSearchLib" title="使用关键词库批量匹配">📚 库搜索</button>
+          <button class="btn" id="btnClearSearch" title="清空结果">✕</button>
+          <span class="search-stat" id="searchStat"></span>
+        </div>
+
+        <div class="lib-bar">
+          <span class="lib-label">关键词库</span>
+          <div class="lib-list" id="libList"></div>
+          <div class="lib-add">
+            <input type="text" id="libInput" class="lib-input" placeholder="新增关键词" />
+            <button class="btn icon-btn" id="btnLibAdd" title="添加">＋</button>
+          </div>
+        </div>
+
+        <div class="search-results" id="searchResults">
+          <div class="empty-tip">暂无搜索结果</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 自定义右键菜单（内容由 renderer 动态填充） -->
+  <div class="ctx-menu" id="ctxMenu" hidden></div>
+
+  <!-- 重命名 / 添加备注弹窗 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card glass">
+      <div class="modal-title" id="modalTitle">重命名目录</div>
+      <input class="modal-input" id="modalInput" type="text" />
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">取消</button>
+        <button class="btn btn-primary" id="modalOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="cm6.bundle.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>
